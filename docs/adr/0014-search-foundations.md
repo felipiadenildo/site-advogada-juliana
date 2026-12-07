@@ -16,7 +16,7 @@ see two copies of every page.
   itself is a Vercel domain setting, done outside the code.
 - Sitemap `lastModified` uses fixed dates per page, updated by hand when content changes. A build-time date
   marked every page as new on each deploy.
-- Meta description ends with "Escritórios em Viçosa do Ceará (CE) e Brasília (DF)", built from `offices`.
+- Meta description ends with "Escritórios em Brasília (DF) e Viçosa do Ceará (CE)", built from `offices`.
 - `src/app/opengraph-image.tsx` generates the share image at build time: the official horizontal logo
   (light on burgundy, vector) plus "Direito Previdenciário" and the office cities.
 - The image embeds Lato (OFL-1.1, license in `src/assets/Lato-LICENSE.txt`), subset to Latin with GSUB

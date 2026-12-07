@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import siteData from '@/content/site.json';
+import { primaryWhatsApp } from '@/lib/whatsapp';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
@@ -29,7 +29,7 @@ export default function NotFound() {
           Voltar para o início
         </Link>
         <WhatsAppButton
-          phoneNumber={siteData.whatsapp.numbers[0].phoneNumber}
+          phoneNumber={primaryWhatsApp.phoneNumber}
           message="Olá! Cheguei numa página que não existe no site e gostaria de falar com um advogado."
           className="inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsapp-dark text-brand-secondary font-semibold py-3 px-6 rounded-lg transition-colors"
         >

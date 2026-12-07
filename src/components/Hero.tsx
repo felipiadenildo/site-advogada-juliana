@@ -2,6 +2,7 @@ import Image from 'next/image';
 import WhatsAppButton from './WhatsAppButton';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import siteData from '@/content/site.json';
+import { primaryWhatsApp } from '@/lib/whatsapp';
 import heroData from '@/content/hero.json';
 
 export default function Hero() {
@@ -46,7 +47,7 @@ export default function Hero() {
         </p>
 
         <WhatsAppButton
-          phoneNumber={siteData.whatsapp.numbers[0].phoneNumber}
+          phoneNumber={primaryWhatsApp.phoneNumber}
           message={heroData.whatsappMessage}
           className="inline-flex items-center justify-center gap-3 bg-brand-whatsapp hover:bg-brand-whatsapp-dark text-brand-secondary font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 shadow-lg hover:shadow-brand-whatsapp/30 transform hover:-translate-y-1 w-full sm:w-auto"
         >

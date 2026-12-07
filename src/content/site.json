@@ -2,27 +2,29 @@
   "firmName": "Juliana Rangel Advocacia",
   "attorneyName": "Dra. Juliana Rangel",
   "oabNumber": "OAB/CE 55.328",
-  "emails": [{ "label": "Oficial", "address": "julianarangeladv1@gmail.com" }],
+  "emails": [
+    {
+      "label": "Oficial",
+      "address": "julianarangeladv1@gmail.com"
+    }
+  ],
   "serviceArea": "Atendimento presencial e online, com atuação em todo o Brasil",
   "domain": "julianarangel.adv.br",
   "whatsapp": {
     "numbers": [
-      { "region": "Ceará", "phoneNumber": "5588996666961" },
-      { "region": "Brasília", "phoneNumber": "5561995718341" }
+      {
+        "region": "Brasília",
+        "phoneNumber": "5561995718341"
+      },
+      {
+        "region": "Ceará",
+        "phoneNumber": "5588996666961",
+        "primary": true
+      }
     ],
     "defaultMessage": "Olá! Vim pelo site e gostaria de falar com um advogado."
   },
   "offices": [
-    {
-      "region": "Ceará",
-      "streetAddress": "R. São Francisco, 308",
-      "neighborhood": "Padre Vieira",
-      "city": "Viçosa do Ceará",
-      "state": "CE",
-      "postalCode": "62300-000",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=R.%20S%C3%A3o%20Francisco%2C%20308%20-%20Padre%20Vieira%2C%20Vi%C3%A7osa%20do%20Cear%C3%A1%20-%20CE%2C%2062300-000",
-      "geo": { "latitude": -3.5722923, "longitude": -41.3243912 }
-    },
     {
       "region": "Brasília",
       "streetAddress": "SHIS QL 6, Casa 16",
@@ -31,6 +33,19 @@
       "state": "DF",
       "postalCode": "71620-115",
       "mapsUrl": "https://maps.app.goo.gl/hVDxTyMnTPNoVrX38"
+    },
+    {
+      "region": "Ceará",
+      "streetAddress": "R. São Francisco, 308",
+      "neighborhood": "Padre Vieira",
+      "city": "Viçosa do Ceará",
+      "state": "CE",
+      "postalCode": "62300-000",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=R.%20S%C3%A3o%20Francisco%2C%20308%20-%20Padre%20Vieira%2C%20Vi%C3%A7osa%20do%20Cear%C3%A1%20-%20CE%2C%2062300-000",
+      "geo": {
+        "latitude": -3.5722923,
+        "longitude": -41.3243912
+      }
     }
   ],
   "gtmId": "GTM-XXXXXXX",
@@ -60,11 +75,29 @@
     }
   ],
   "nav": [
-    { "label": "Início", "href": "/#inicio" },
-    { "label": "Diferenciais", "href": "/#diferenciais" },
-    { "label": "Benefícios", "href": "/#servicos" },
-    { "label": "Sobre", "href": "/#sobre" },
-    { "label": "Dúvidas", "href": "/#faq" },
-    { "label": "Contato", "href": "/#contato" }
+    {
+      "label": "Início",
+      "href": "/#inicio"
+    },
+    {
+      "label": "Diferenciais",
+      "href": "/#diferenciais"
+    },
+    {
+      "label": "Benefícios",
+      "href": "/#servicos"
+    },
+    {
+      "label": "Sobre",
+      "href": "/#sobre"
+    },
+    {
+      "label": "Dúvidas",
+      "href": "/#faq"
+    },
+    {
+      "label": "Contato",
+      "href": "/#contato"
+    }
   ]
 }

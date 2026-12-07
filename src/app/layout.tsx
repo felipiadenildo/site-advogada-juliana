@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 // Dados estruturados (schema.org LegalService) para SEO/rich results.
-// Um nó por escritório (Ceará e Brasília), cada um com endereço e telefone da
+// Um nó por escritório (Brasília e Ceará), cada um com endereço e telefone da
 // sua região, como o Google recomenda para empresas com mais de um local.
 const openingHoursSpecification = [
   {

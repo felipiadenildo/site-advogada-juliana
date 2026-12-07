@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import servicesList from '@/content/services.json';
-import siteData from '@/content/site.json';
+import { primaryWhatsApp } from '@/lib/whatsapp';
 import WhatsAppButton from './WhatsAppButton';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 
@@ -63,7 +63,7 @@ export default function Services() {
                 </h3>
                 <p className="text-gray-600 mb-6">{service.description}</p>
                 <WhatsAppButton
-                  phoneNumber={siteData.whatsapp.numbers[0].phoneNumber}
+                  phoneNumber={primaryWhatsApp.phoneNumber}
                   message={service.whatsappMessage}
                   className="mt-auto inline-flex items-center gap-1.5 text-brand-primary font-semibold hover:text-brand-secondary transition-colors"
                 >
@@ -83,7 +83,7 @@ export default function Services() {
             Todo caso é diferente. Fale com a gente para tirar sua dúvida.
           </p>
           <WhatsAppButton
-            phoneNumber={siteData.whatsapp.numbers[0].phoneNumber}
+            phoneNumber={primaryWhatsApp.phoneNumber}
             message="Olá! Não encontrei meu caso entre os benefícios listados no site e gostaria de tirar uma dúvida."
             className="inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsapp-dark text-brand-secondary font-semibold py-3 px-6 rounded-lg transition-colors"
           >

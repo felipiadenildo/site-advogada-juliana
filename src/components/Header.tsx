@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import siteData from '@/content/site.json';
+import { primaryWhatsApp } from '@/lib/whatsapp';
 import WhatsAppButton from './WhatsAppButton';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 
@@ -39,7 +40,7 @@ export default function Header() {
             </a>
           ))}
           <WhatsAppButton
-            phoneNumber={siteData.whatsapp.numbers[0].phoneNumber}
+            phoneNumber={primaryWhatsApp.phoneNumber}
             message="Olá! Vim pelo menu do site e gostaria de fazer uma análise gratuita do meu caso."
             className="inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsapp-dark text-brand-secondary text-sm font-semibold py-2 px-4 rounded-md transition-colors"
           >
@@ -79,7 +80,7 @@ export default function Header() {
             </a>
           ))}
           <WhatsAppButton
-            phoneNumber={siteData.whatsapp.numbers[0].phoneNumber}
+            phoneNumber={primaryWhatsApp.phoneNumber}
             message="Olá! Vim pelo menu do site e gostaria de fazer uma análise gratuita do meu caso."
             className="inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsapp-dark text-brand-secondary text-sm font-semibold py-3 px-4 rounded-md text-center transition-colors"
           >
