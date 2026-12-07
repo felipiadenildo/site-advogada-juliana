@@ -4,6 +4,7 @@ import siteData from '@/content/site.json';
 export const metadata: Metadata = {
   title: `Política de Privacidade | ${siteData.firmName}`,
   robots: { index: true, follow: true },
+  alternates: { canonical: '/politica-de-privacidade' },
 };
 
 export default function PoliticaDePrivacidade() {

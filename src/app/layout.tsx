@@ -23,10 +23,16 @@ const cinzel = Cinzel({
 });
 
 // Configuração de SEO Técnico e OpenGraph (Compartilhamento no WhatsApp/Redes Sociais)
+const officeCities = siteData.offices
+  .map((office) => `${office.city} (${office.state})`)
+  .join(' e ');
+
 export const metadata: Metadata = {
+  // Base para URLs absolutas (canonical, og:image). Evita que o site responda
+  // como duplicado em www.* ou em URLs de preview da Vercel.
+  metadataBase: new URL(`https://${siteData.domain}`),
   title: 'Juliana Rangel | Especialista em Direito Previdenciário',
-  description:
-    'Advocacia especializada em benefícios do INSS, aposentadorias, BPC/LOAS e auxílio-doença. Atendimento ágil e humanizado.',
+  description: `Advocacia especializada em benefícios do INSS, aposentadorias, BPC/LOAS e auxílio-doença. Atendimento ágil e humanizado. Escritórios em ${officeCities}.`,
   openGraph: {
     title: 'Juliana Rangel | Advocacia Previdenciária',
     description:
@@ -36,7 +42,7 @@ export const metadata: Metadata = {
     siteName: 'Juliana Rangel Advocacia',
     locale: 'pt_BR',
     type: 'website',
-    // images: [{ url: "/og-image.jpg" }] // Descomentaremos na revisão final quando a foto chegar
+    // Imagem gerada em src/app/opengraph-image.tsx (convenção de arquivo do Next).
   },
   robots: {
     index: true,

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
 import Differentials from '@/components/Differentials';
 import Services from '@/components/Services';
@@ -5,6 +6,10 @@ import About from '@/components/About';
 import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import ScrollReveal from '@/components/ScrollReveal';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default function Home() {
   return (
