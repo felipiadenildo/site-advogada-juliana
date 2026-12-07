@@ -45,37 +45,59 @@ export const metadata: Metadata = {
 };
 
 // Dados estruturados (schema.org LegalService) para SEO/rich results.
-// Sem endereço físico: a atuação é remota/em todo o Brasil (ver siteData.serviceArea).
+// Um nó por escritório (Ceará e Brasília), cada um com endereço e telefone da
+// sua região, como o Google recomenda para empresas com mais de um local.
+const openingHoursSpecification = [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '18:00',
+  },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Saturday'],
+    opens: '09:00',
+    closes: '12:00',
+  },
+];
+
+const siteUrl = `https://${siteData.domain}`;
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LegalService',
-  name: siteData.firmName,
-  founder: {
-    '@type': 'Person',
-    name: siteData.attorneyName,
-  },
-  description: siteData.serviceArea,
-  url: `https://${siteData.domain}`,
-  logo: `https://${siteData.domain}/images/logo-horizontal-dark.svg`,
-  image: `https://${siteData.domain}/images/logo-horizontal-dark.svg`,
-  telephone: `+${siteData.whatsapp.numbers[0].phoneNumber}`,
-  email: siteData.emails[0].address,
-  areaServed: 'BR',
-  sameAs: siteData.social.map((entry) => entry.url),
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '08:00',
-      closes: '18:00',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Saturday'],
-      opens: '09:00',
-      closes: '12:00',
-    },
-  ],
+  '@graph': siteData.offices.map((office) => {
+    const phone = siteData.whatsapp.numbers.find(
+      (number) => number.region === office.region
+    );
+    return {
+      '@type': 'LegalService',
+      '@id': `${siteUrl}/#escritorio-${office.state.toLowerCase()}`,
+      name: `${siteData.firmName} - ${office.region}`,
+      founder: { '@type': 'Person', name: siteData.attorneyName },
+      description: siteData.serviceArea,
+      url: siteUrl,
+      logo: `${siteUrl}/images/logo-horizontal-dark.svg`,
+      image: `${siteUrl}/images/logo-horizontal-dark.svg`,
+      telephone: `+${(phone ?? siteData.whatsapp.numbers[0]).phoneNumber}`,
+      email: siteData.emails[0].address,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: office.streetAddress,
+        addressLocality: office.city,
+        addressRegion: office.state,
+        postalCode: office.postalCode,
+        addressCountry: 'BR',
+      },
+      ...('geo' in office && office.geo
+        ? { geo: { '@type': 'GeoCoordinates', ...office.geo } }
+        : {}),
+      hasMap: office.mapsUrl,
+      areaServed: 'BR',
+      sameAs: siteData.social.map((entry) => entry.url),
+      openingHoursSpecification,
+    };
+  }),
 };
 
 export default function RootLayout({

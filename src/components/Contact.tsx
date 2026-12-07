@@ -1,4 +1,4 @@
-import { Phone, Mail } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import siteData from '@/content/site.json';
 import contactData from '@/content/contact.json';
 import WhatsAppIcon from './icons/WhatsAppIcon';
@@ -21,21 +21,24 @@ export default function Contact() {
           {contactData.subtext}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-sm md:max-w-4xl mx-auto">
           {siteData.whatsapp.numbers.map((number) => {
             const waHref = `https://wa.me/${number.phoneNumber}?text=${encodeURIComponent(siteData.whatsapp.defaultMessage)}`;
+            const office = siteData.offices.find(
+              (entry) => entry.region === number.region
+            );
             return (
               <div
                 key={number.phoneNumber}
-                className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/10 py-8 px-4"
+                className="flex flex-col items-center rounded-2xl border border-white/10 bg-white/10 pt-8 pb-6 px-5"
               >
                 <span className="text-white font-semibold">
                   {number.region}
                 </span>
-                <span className="text-white/70 text-sm">
+                <span className="text-white/70 text-sm mt-1">
                   {formatPhone(number.phoneNumber)}
                 </span>
-                <div className="flex items-center gap-3 mt-1">
+                <div className="flex items-center gap-3 mt-5">
                   <a
                     href={waHref}
                     target="_blank"
@@ -53,24 +56,57 @@ export default function Contact() {
                     <Phone className="w-6 h-6" aria-hidden="true" />
                   </a>
                 </div>
+                {office && (
+                  <address className="not-italic flex flex-1 flex-col items-center w-full mt-6 pt-5 border-t border-white/10 text-white/70 text-sm leading-relaxed">
+                    <span>{office.streetAddress}</span>
+                    <span>{office.neighborhood}</span>
+                    <span>
+                      {office.city} - {office.state}
+                    </span>
+                    <a
+                      href={office.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver endereço de ${office.region} no Google Maps`}
+                      className="inline-flex items-center gap-1.5 mt-auto pt-4 text-white font-medium underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
+                    >
+                      <MapPin className="w-4 h-4" aria-hidden="true" />
+                      Ver no mapa
+                    </a>
+                  </address>
+                )}
               </div>
             );
           })}
 
           {siteData.emails.map((email) => (
-            <a
+            <div
               key={email.address}
-              href={`mailto:${email.address}`}
-              className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/10 hover:bg-white/20 transition-colors py-8 px-4"
+              className="flex flex-col items-center rounded-2xl border border-white/10 bg-white/10 pt-8 pb-6 px-5"
             >
-              <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white/10 text-white">
-                <Mail className="w-6 h-6" aria-hidden="true" />
-              </span>
               <span className="text-white font-semibold">E-mail</span>
-              <span className="text-white/70 text-sm break-all">
+              <span className="text-white/70 text-sm mt-1 break-all">
                 {email.address}
               </span>
-            </a>
+              <div className="flex items-center gap-3 mt-5">
+                <a
+                  href={`mailto:${email.address}`}
+                  aria-label={`Enviar e-mail para ${email.address}`}
+                  className="flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                >
+                  <Mail className="w-6 h-6" aria-hidden="true" />
+                </a>
+              </div>
+              <div className="flex flex-1 flex-col items-center w-full mt-6 pt-5 border-t border-white/10 text-white/70 text-sm leading-relaxed">
+                <span className="inline-flex items-center gap-1.5 text-white font-medium mb-1">
+                  <Clock className="w-4 h-4" aria-hidden="true" />
+                  Horário de atendimento
+                </span>
+                <span className="whitespace-pre-line">
+                  {siteData.businessHours}
+                </span>
+              </div>
+            </div>
           ))}
         </div>
       </div>

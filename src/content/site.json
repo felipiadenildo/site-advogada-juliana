@@ -12,6 +12,27 @@
     ],
     "defaultMessage": "Olá! Vim pelo site e gostaria de falar com um advogado."
   },
+  "offices": [
+    {
+      "region": "Ceará",
+      "streetAddress": "R. São Francisco, 308",
+      "neighborhood": "Padre Vieira",
+      "city": "Viçosa do Ceará",
+      "state": "CE",
+      "postalCode": "62300-000",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=R.%20S%C3%A3o%20Francisco%2C%20308%20-%20Padre%20Vieira%2C%20Vi%C3%A7osa%20do%20Cear%C3%A1%20-%20CE%2C%2062300-000",
+      "geo": { "latitude": -3.5722923, "longitude": -41.3243912 }
+    },
+    {
+      "region": "Brasília",
+      "streetAddress": "SHIS QL 6, Casa 16",
+      "neighborhood": "Lago Sul",
+      "city": "Brasília",
+      "state": "DF",
+      "postalCode": "71620-115",
+      "mapsUrl": "https://maps.app.goo.gl/hVDxTyMnTPNoVrX38"
+    }
+  ],
   "gtmId": "GTM-XXXXXXX",
   "ctaLabel": "Consulta Gratuita",
   "businessHours": "Segunda a Sexta, 8h às 18h \n Sábados, 9h às 12h",
